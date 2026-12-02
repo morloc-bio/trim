@@ -34,9 +34,9 @@ module trim
   )
 
 import root
-import bio
+import bio/bio
 import parallel
-import stream as stream
+import stream as Stream
 
 --' Trimming options
 record TrimOpts where
@@ -111,7 +111,7 @@ trimPairs :: TrimOpts -> [ReadPair] -> Trimmed
 --' mate is empty.
 record TrimmedReads where
   --' The reads kept, trimmed
-  reads :: [FastqEntry]
+  reads :: [SeqRead]
   --' Index in the input batch of each kept read
   index :: [U32]
   --' What trimming did
@@ -120,7 +120,7 @@ record TrimmedReads where
 --' Trim a batch of single-end reads
 --'
 --' Uses `adapter`; `adapter2` is unused.
-trimReads :: TrimOpts -> [FastqEntry] -> TrimmedReads
+trimReads :: TrimOpts -> [SeqRead] -> TrimmedReads
 
 --' Trim one pair, dropping it when a mate is too short
 --'
@@ -176,7 +176,7 @@ record AdapterCounts where
 adapterCounts :: [ReadPair] -> AdapterCounts
 
 --' Adapter counts over a batch of single-end reads
-adapterCountsReads :: [FastqEntry] -> AdapterCounts
+adapterCountsReads :: [SeqRead] -> AdapterCounts
 
 --' Add two sets of adapter counts
 mergeAdapterCounts :: AdapterCounts -> AdapterCounts -> AdapterCounts
@@ -216,7 +216,7 @@ trimFile ::
 trimFile threads level o input output = do
   Ok s <- @open input
   Ok out <- @open output
-  psconcatMapWith (.(.workers = threads) defaultParOpts) (trimPair o) (@next s) (stream.writeBatch level out)
+  psconcatMapWith (.(.workers = threads) defaultParOpts) (trimPair o) (@next s) (Stream.writeBatch level out)
   @close out
   ()
 
@@ -230,3 +230,4 @@ instance Semigroup AdapterCounts where
 
 instance Monoid AdapterCounts where
   mempty = adapterCounts []
+  mconcat xs = fold (<>) mempty xs

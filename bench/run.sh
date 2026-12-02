@@ -12,7 +12,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 L=../..
-P=$L/bioprojects
+P=${BIOPROJECTS:-/work/tests/bioprojects}
 W=work
 RES=results.tsv
 HIST=history.tsv

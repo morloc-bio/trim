@@ -10,7 +10,7 @@ _dir = None
 def tmp_path(name):
     global _dir
     if _dir is None:
-        _dir = tempfile.mkdtemp(prefix="biotrim-test-")
+        _dir = tempfile.mkdtemp(prefix="trim-test-")
     return os.path.join(_dir, name)
 
 

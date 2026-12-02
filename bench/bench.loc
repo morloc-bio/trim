@@ -7,9 +7,11 @@ module trim-bench
   , trimText
   )
 
-import bio
-import trim
-import trim-rust
+import bio/bio
+import bio/convert
+import bio/trim
+import bio/trim-rust
+import bio/convert-rust
 
 --' Trim a stream file of pairs into another
 --'

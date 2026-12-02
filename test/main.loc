@@ -6,15 +6,12 @@
 module trim.test (test)
 
 import root
-import bio
-import trim
+import bio/bio
+import bio/convert
+import bio/trim
 import unittest
 
 type Py => (Tuple7 a b c d e f g) = "tuple" a b c d e f g
-
-record Py => TrimOpts = "dict"
-record Py => TrimStats = "dict"
-record Py => AdapterCounts = "dict"
 
 source Py from "trim-test.py"
   ( "tmp_path" as tmpPath
@@ -49,7 +46,7 @@ singleTuple s =
   , .0 (.basesOut s)
   )
 
-firstMates :: [ReadPair] -> [FastqEntry]
+firstMates :: [ReadPair] -> [SeqRead]
 firstMates xs = map (\x -> .0 x) xs
 
 truSeq :: Str

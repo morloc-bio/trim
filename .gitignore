@@ -1,2 +1,6 @@
 __pycache__
 *-build/
+*.out
+*.log
+bench/work/
+bench/*-bench
